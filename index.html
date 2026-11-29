@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Sridhar — Class 12 student, developer and builder. Python, web development, and data science projects.">
+<meta name="description" content="Sridhar — 17 year old developer and builder. Python, web development, and data science projects.">
 <title>Sridhar — Portfolio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0f1a'/%3E%3Ctext x='50' y='64' font-size='38' text-anchor='middle' fill='%236ea8fe' font-family='monospace'%3E%26lt%3B/%26gt%3B%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -969,9 +969,207 @@
   .sn-cod{margin:4px 12px 10px; font-size:9px; color:#8cf5c8; text-align:right;}
   .sn-cod::before{content:"● "; }
   @media(prefers-reduced-motion:reduce){.sn-hero u{animation:none !important;}}
+
+  /* ================= INTRO ================= */
+  body.intro-lock{overflow:hidden}
+  body.intro-lock .hero{animation-play-state:paused}
+  #intro{position:fixed;inset:0;z-index:5000;background:#05060d;color:#e7ecf7;overflow:hidden;font-family:var(--mono);transition:opacity .9s ease,transform .9s var(--ease),visibility .9s}
+  #intro.out{opacity:0;transform:scale(1.08);visibility:hidden;pointer-events:none}
+  #introCanvas{position:absolute;inset:0;width:100%;height:100%}
+  .i-flash{position:absolute;inset:0;background:radial-gradient(circle,rgba(110,168,254,.4),transparent 62%);opacity:0;pointer-events:none;transition:opacity .4s ease-out}
+  .i-stage{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
+  .i-logo{width:84px;height:84px;border-radius:22px;background:#0b0f1a;border:1px solid #26314f;display:grid;place-items:center;font-size:30px;font-weight:800;color:#6ea8fe;box-shadow:0 0 44px rgba(110,168,254,.45);transition:transform .14s ease-out}
+  .i-logo.beat{transform:scale(1.15)}
+  .i-gate{display:flex;flex-direction:column;align-items:center}
+  #intro.run .i-gate{display:none}
+  .i-kicker{margin-top:22px;font-size:13px;letter-spacing:.3em;color:#8f9ac2}
+  .i-tap{margin-top:30px;padding:14px 30px;border-radius:999px;border:1px solid #6ea8fe;background:rgba(110,168,254,.08);color:#e7ecf7;font:700 14px var(--mono);letter-spacing:.16em;cursor:pointer;animation:tapPulse 1.3s ease-in-out infinite}
+  @keyframes tapPulse{50%{box-shadow:0 0 0 12px rgba(110,168,254,.0),0 0 30px rgba(255,110,199,.45);transform:scale(1.04)}}
+  .i-hint{margin-top:16px;font-size:12px;color:#8f9ac2}
+  .i-show{display:none;flex-direction:column;align-items:center}
+  #intro.run .i-show{display:flex}
+  .i-name{display:flex;font-size:clamp(40px,12.5vw,104px);font-weight:800;letter-spacing:.05em;margin:22px 0 6px;line-height:1}
+  .i-name span{display:inline-block;opacity:0;transform:translateY(-40px) scale(1.5);filter:blur(8px);background:linear-gradient(180deg,#fff,#6ea8fe 60%,#ff6ec7);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .i-name span.in{animation:letterIn .6s var(--ease) forwards}
+  @keyframes letterIn{to{opacity:1;transform:none;filter:none}}
+  .i-sub{font-size:clamp(11px,2.8vw,15px);letter-spacing:.32em;color:#ffc857;opacity:0;transition:opacity .8s ease}
+  .i-sub.show{opacity:1}
+  .i-log{margin-top:22px;font-size:13px;line-height:1.9;color:#c4cce6;min-height:122px;text-align:left;padding:8px 14px;border-radius:10px;background:rgba(5,6,13,.72);text-shadow:0 1px 8px #000}
+  .i-log div{opacity:0;transform:translateX(-8px);transition:opacity .4s ease,transform .4s ease}
+  .i-log div.show{opacity:1;transform:none}
+  .i-log b{color:#7ee787;font-weight:700}
+  .i-bar{position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,#6ea8fe,#ff6ec7,#ffc857);box-shadow:0 0 18px #ff6ec7;z-index:3}
+  .i-pct{position:absolute;right:18px;bottom:16px;z-index:3;font-size:12px;color:#8f9ac2}
+  #musicBtn{position:fixed;bottom:26px;left:26px;background:var(--surface);color:var(--text);border:1px solid var(--border);font-family:var(--mono);font-size:13px;padding:10px 14px;border-radius:8px;cursor:pointer;z-index:1000;display:none;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:border-color .2s ease,transform .2s ease}
+  #musicBtn.show{display:block}
+  #musicBtn:hover{border-color:var(--blue);transform:translateY(-2px)}
+  #musicBtn.playing span{display:inline-block;animation:bob 1s ease-in-out infinite}
 </style>
 </head>
 <body>
+<audio id="bgm" loop preload="auto"></audio>
+<div id="intro" role="dialog" aria-label="Intro">
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
+  <div class="i-flash" id="iFlash"></div>
+  <div class="i-stage">
+    <div class="i-logo" id="iLogo">&lt;/&gt;</div>
+    <div class="i-gate">
+      <div class="i-kicker">SRIDHAR · PORTFOLIO</div>
+      <button class="i-tap" id="iTap" type="button">TAP TO ENTER</button>
+      <div class="i-hint">🎧 best with sound on</div>
+    </div>
+    <div class="i-show">
+      <div class="i-name" id="iName" aria-label="Sridhar"></div>
+      <div class="i-sub" id="iSub">VIBE CODER · DEVELOPER · BUILDER</div>
+      <div class="i-log" id="iLog">
+        <div><b>$</b> boot --portfolio</div>
+        <div><b>✓</b> python · web · data science</div>
+        <div><b>✓</b> loading 5 projects</div>
+        <div><b>✓</b> turning the beat up</div>
+        <div><b>&gt;</b> welcome. entering...</div>
+      </div>
+    </div>
+  </div>
+  <div class="i-bar" id="iBar"></div><div class="i-pct" id="iPct">0%</div>
+</div>
+<button id="musicBtn" type="button" aria-pressed="true" aria-label="Toggle music"><span>♪</span> <em style="font-style:normal" id="musicTxt">music on</em></button>
+<script>
+(function(){
+  var SONGS = ['song.mp3']; /* tried in order: hosted link first, then song.mp3 from your site */
+  var BPM = 128;            /* fallback beat speed if the audio can't be analysed */
+  var DURATION = 11500;     /* intro length in ms (11.5s) */
+  var $ = function(id){return document.getElementById(id)};
+  var intro=$('intro'), audio=$('bgm'), cv=$('introCanvas'), g=cv.getContext('2d');
+  var logo=$('iLogo'), flash=$('iFlash'), bar=$('iBar'), pct=$('iPct'), musicBtn=$('musicBtn'), musicTxt=$('musicTxt');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.add('intro-lock');
+  var noAnalyse=false,idx=0,corsRetried=false,SONG_URL=SONGS[0];
+  function isExt(u){return /^https?:\/\//i.test(u)&&u.indexOf(location.origin)!==0}
+  audio.referrerPolicy='no-referrer'; /* some free hosts block hotlinking when a referrer is sent */
+  if(isExt(SONG_URL))audio.crossOrigin='anonymous';
+  audio.src=SONG_URL;
+  'SRIDHAR'.split('').forEach(function(ch){var s=document.createElement('span');s.textContent=ch;$('iName').appendChild(s)});
+
+  var W,H,DPR,analyser=null,data=null,actx=null,t0=0,running=false,done=false;
+  var avg=0,lastBeat=0,prevPhase=0,rings=[],parts=[];
+  function size(){DPR=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0)}
+  size();window.addEventListener('resize',size);
+  for(var i=0;i<70;i++)parts.push({a:Math.random()*6.283,d:Math.random(),s:.0015+Math.random()*.003,z:1+Math.random()*1.8});
+
+  function beat(){
+    rings.push({r:0,a:.65});
+    if(reduced)return;
+    logo.classList.add('beat');setTimeout(function(){logo.classList.remove('beat')},130);
+    flash.style.transition='none';flash.style.opacity='.28';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){flash.style.transition='opacity .4s ease-out';flash.style.opacity='0'})});
+  }
+
+  function setupAudio(){
+    if(noAnalyse||location.protocol.indexOf('http')!==0)return; /* analysing local files is blocked by browsers */
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;actx=new AC();
+      var src=actx.createMediaElementSource(audio);analyser=actx.createAnalyser();
+      analyser.fftSize=256;analyser.smoothingTimeConstant=.78;
+      src.connect(analyser);analyser.connect(actx.destination);
+      data=new Uint8Array(analyser.frequencyBinCount);
+      if(actx.state==='suspended')actx.resume();
+    }catch(e){analyser=null}
+  }
+
+  function setMusicUI(on){
+    musicBtn.classList.toggle('playing',on);musicBtn.setAttribute('aria-pressed',on);
+    musicTxt.textContent=on?'music on':'music off';
+  }
+  musicBtn.addEventListener('click',function(){
+    if(audio.paused){audio.play();setMusicUI(true)}else{audio.pause();setMusicUI(false)}
+  });
+  var wasPlaying=false;
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){wasPlaying=!audio.paused;audio.pause()}
+    else if(wasPlaying){audio.play().catch(function(){})}
+  });
+  audio.addEventListener('error',function(){
+    if(isExt(SONG_URL)&&!corsRetried){corsRetried=true;noAnalyse=true;audio.removeAttribute('crossorigin')} /* host without CORS: still play, beat falls back to the timer */
+    else if(idx+1<SONGS.length){idx++;SONG_URL=SONGS[idx];corsRetried=false;noAnalyse=false;audio.removeAttribute('crossorigin');if(isExt(SONG_URL))audio.crossOrigin='anonymous'}
+    else{musicBtn.style.display='none';return}
+    audio.src=SONG_URL;audio.load();
+    if(running)audio.play().then(function(){setMusicUI(true)}).catch(function(){});
+  });
+
+  function start(){
+    if(running)return;running=true;intro.classList.add('run');
+    audio.volume=0;
+    var p=audio.play();
+    if(p&&p.then)p.then(function(){
+      setupAudio();setMusicUI(true);
+      var v=0,iv=setInterval(function(){v=Math.min(.85,v+.05);audio.volume=v;if(v>=.85)clearInterval(iv)},120);
+    }).catch(function(){setMusicUI(false)});
+    t0=performance.now();
+    var letters=document.querySelectorAll('#iName span');
+    letters.forEach(function(s,i){setTimeout(function(){s.classList.add('in')},200+i*110)});
+    setTimeout(function(){$('iSub').classList.add('show')},1400);
+    [3000,5000,7000,8800,10300].forEach(function(t,i){setTimeout(function(){$('iLog').children[i].classList.add('show')},t)});
+    requestAnimationFrame(loop);
+  }
+  $('iTap').addEventListener('click',start);
+
+  function finish(){
+    if(done)return;done=true;
+    intro.classList.add('out');document.body.classList.remove('intro-lock');
+    musicBtn.classList.add('show');
+    window.dispatchEvent(new Event('intro:done'));
+    setTimeout(function(){running=false;intro.remove()},1100);
+  }
+
+  function loop(now){
+    if(!running||done&&!intro.parentNode)return;
+    var el=now-t0,n=72,bass=0,vals=[],real=false;
+    if(analyser){
+      analyser.getByteFrequencyData(data);var sum=0;
+      for(var i=0;i<data.length;i++)sum+=data[i];
+      if(sum>0){
+        real=true;for(i=1;i<7;i++)bass+=data[i];bass=bass/6/255;
+        avg=avg*.95+bass*.05;
+        if(bass>avg*1.22+.05&&now-lastBeat>260){lastBeat=now;beat()}
+      }
+    }
+    if(!real){
+      var ph=(el/(60000/BPM))%1;
+      if(ph<prevPhase)beat();prevPhase=ph;
+      bass=.12+Math.pow(1-ph,3)*.85;
+    }
+    var cx=W/2,cy=H/2,base=Math.min(W,H)*.2;
+    g.fillStyle='rgba(5,6,13,.3)';g.fillRect(0,0,W,H);
+    for(i=0;i<n;i++){
+      var idx=i<n/2?i:n-1-i,v;
+      if(real)v=data[Math.floor(idx*1.5)+1]/255;
+      else v=Math.max(0,.22+.2*Math.sin(idx*.4+now/260)+bass*.55*(1-idx/(n/2)));
+      var a=i/n*6.283-1.5708,r1=base*(1+bass*.07),r2=r1+base*.08+v*base*.9;
+      g.strokeStyle='hsl('+(215+idx/(n/2)*160)+',90%,'+(62+v*14)+'%)';
+      g.lineWidth=Math.max(2,Math.min(W,H)*.006);g.lineCap='round';
+      g.beginPath();g.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);g.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);g.stroke();
+    }
+    for(i=rings.length-1;i>=0;i--){
+      var rg=rings[i];rg.r+=base*.035+bass*3;rg.a-=.012;
+      if(rg.a<=0){rings.splice(i,1);continue}
+      g.strokeStyle='rgba(255,110,199,'+rg.a+')';g.lineWidth=2;
+      g.beginPath();g.arc(cx,cy,base*.95+rg.r,0,6.283);g.stroke();
+    }
+    var maxD=Math.max(W,H)*.6;
+    parts.forEach(function(p){
+      p.d+=p.s*(1+bass*7);if(p.d>1)p.d=.12;
+      var d=base*1.1+p.d*maxD;
+      g.fillStyle='rgba(255,200,87,'+(.75-p.d*.7)+')';
+      g.beginPath();g.arc(cx+Math.cos(p.a)*d,cy+Math.sin(p.a)*d,p.z,0,6.283);g.fill();
+    });
+    var pr=Math.min(1,el/DURATION);
+    bar.style.width=(pr*100)+'%';pct.textContent=Math.floor(pr*100)+'%';
+    if(el>=DURATION)finish();
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -1041,7 +1239,7 @@
       <div class="about-grid">
         <div class="about-text">
           <p>
-            Hey, I'm <strong>SridharS</strong> — a Class 12 Student  <strong> With Vibe Coding</strong>
+            Hey, I'm <strong>SridharS</strong> — a 17 year old Student  <strong> With Vibe Coding</strong>
             who spends most of his free time somewhere between a code editor and a game lobby.
             I've been learning <strong>Python</strong>, <strong>HTML/CSS</strong>, and dipping into
             <strong>Data Science</strong>, mostly by building small projects that teach me more than
@@ -1228,7 +1426,9 @@
         <div class="contact-body">
           <p>$ validate-message --mode local</p>
 
-          <form id="contactForm" novalidate>
+          <form id="contactForm" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <input type="hidden" name="form-name" value="contact">
+            <p hidden><label>Do not fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <div class="field" data-field="name">
               <label for="name">name</label>
               <input type="text" id="name" name="name" placeholder="your name" required minlength="2">
@@ -1369,7 +1569,11 @@
         });
       }
     };
-    setTimeout(typeNext, 300);
+    if (document.getElementById("intro")) {
+      window.addEventListener("intro:done", () => setTimeout(typeNext, 300), { once: true });
+    } else {
+      setTimeout(typeNext, 300);
+    }
   }
 
   const bars = document.querySelectorAll(".bar-fill");
@@ -1452,7 +1656,7 @@
 
   contactForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const inputs = contactForm.querySelectorAll("input, textarea");
+    const inputs = contactForm.querySelectorAll("input:not([type=hidden]):not([name=bot-field]), textarea");
     let allValid = true;
     inputs.forEach(input => {
       if (!validateField(input)) allValid = false;
@@ -1469,14 +1673,27 @@
     sendBtn.disabled = true;
     formStatus.classList.remove("show");
 
-    setTimeout(() => {
-      sendBtn.classList.remove("loading");
-      sendBtn.disabled = false;
-      formStatus.style.color = "var(--green)";
-      formStatus.textContent = "> form validated successfully. Connect a form service to send messages.";
-      formStatus.classList.add("show");
-      contactForm.reset();
-    }, 700);
+    const body = new URLSearchParams(new FormData(contactForm)).toString();
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("Request failed");
+        formStatus.style.color = "var(--green)";
+        formStatus.textContent = "> message sent! I'll get back to you soon.";
+        contactForm.reset();
+      })
+      .catch(() => {
+        formStatus.style.color = "var(--red)";
+        formStatus.textContent = "> could not send right now. Please try again in a moment.";
+      })
+      .finally(() => {
+        sendBtn.classList.remove("loading");
+        sendBtn.disabled = false;
+        formStatus.classList.add("show");
+      });
   });
 
   document.querySelectorAll("img").forEach((img) => {
